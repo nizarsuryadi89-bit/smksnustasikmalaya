@@ -1,0 +1,463 @@
+<?php
+
+namespace App\Support;
+
+class SchoolStaffData
+{
+    /**
+     * Public profile of the principal from KSP SMKS NU Tasikmalaya 2026/2027.
+     *
+     * @return array{
+     *     name: string,
+     *     role: string,
+     *     education: string,
+     *     status: string,
+     *     tenure: string,
+     *     tmt: string,
+     *     photo: string,
+     *     greeting: string
+     * }
+     */
+    public static function principal(): array
+    {
+        return [
+            'name' => 'Drs. H. Aceng Mubarok, M.Pd.',
+            'role' => 'Kepala Sekolah',
+            'education' => 'S2 – Pendidikan Agama Islam',
+            'status' => 'Guru Tetap Yayasan (GTY)',
+            'tenure' => '30 Tahun Masa Kerja',
+            'tmt' => '04 Juli 2020',
+            'photo' => 'images/ptk/guru-01.webp',
+            'greeting' => 'Kami mengembangkan Kurikulum Satuan Pendidikan bersama IDUKA sebagai jawaban Program SMK Pusat Keunggulan (SMK PK) yang menguatkan pelaksanaan Link and Super Match dengan dunia usaha dan dunia industri.',
+        ];
+    }
+
+    /**
+     * Public summary metrics for teachers and education staff (KSP 2026/2027).
+     *
+     * @return array{
+     *     teachers_total: int,
+     *     certified_teachers: int,
+     *     productive_teachers: int,
+     *     gty_total: int,
+     *     gtt_total: int,
+     *     staff_total: int
+     * }
+     */
+    public static function summary(): array
+    {
+        return [
+            'teachers_total' => 27,
+            'certified_teachers' => 25,
+            'productive_teachers' => 8,
+            'gty_total' => 24,
+            'gtt_total' => 3,
+            'staff_total' => 6,
+        ];
+    }
+
+    /**
+     * Public list of teachers (27) from KSP Tabel 2.2 (strictly excluding private PII).
+     *
+     * @return list<array{
+     *     id: int,
+     *     name: string,
+     *     role: string,
+     *     extra: ?string,
+     *     education: string,
+     *     status: string,
+     *     group: string,
+     *     leadership: bool,
+     *     photo: string
+     * }>
+     */
+    public static function teachers(): array
+    {
+        return [
+            [
+                'id' => 1,
+                'name' => 'Drs. H. Aceng Mubarok, M.Pd.',
+                'role' => 'Kepala Sekolah',
+                'extra' => 'Penanggung Jawab KSP',
+                'education' => 'S2 Pendidikan Agama Islam',
+                'status' => 'GTY',
+                'group' => 'pimpinan',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-01.webp',
+            ],
+            [
+                'id' => 2,
+                'name' => 'H. Asep Susanto, S.Ag., M.Pd.I.',
+                'role' => 'PAI & Budi Pekerti',
+                'extra' => 'Ketua Komite Sekolah',
+                'education' => 'S2 Pendidikan Agama Islam',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-02.webp',
+            ],
+            [
+                'id' => 3,
+                'name' => 'Nizar Suryadi, S.T., Gr.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => 'Wakasek Sarana & Prasarana',
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTT',
+                'group' => 'pplg',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-03.webp',
+            ],
+            [
+                'id' => 4,
+                'name' => 'Aceng Rudianto, S.Pd.I.',
+                'role' => 'PAI & Budi Pekerti / BK',
+                'extra' => 'Wakasek Kesiswaan & Hubin • Operator Dapodik',
+                'education' => 'S1 Manajemen Pendidikan Islam',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-04.webp',
+            ],
+            [
+                'id' => 5,
+                'name' => 'Drs. H. Tidjo Susanto',
+                'role' => 'Produktif TBSM',
+                'extra' => 'Wakasek Manajemen Mutu',
+                'education' => 'S1 Pendidikan Mesin Konstruksi',
+                'status' => 'GTY',
+                'group' => 'tbsm',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-05.webp',
+            ],
+            [
+                'id' => 6,
+                'name' => 'Yusup Permana, S.T., Gr.',
+                'role' => 'Produktif TBSM',
+                'extra' => 'Kaprodi Teknik Otomotif • Wali Kelas',
+                'education' => 'S1 Teknik Mesin',
+                'status' => 'GTY',
+                'group' => 'tbsm',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-06.webp',
+            ],
+            [
+                'id' => 7,
+                'name' => 'Ida Farida, S.Pd.',
+                'role' => 'Bahasa Indonesia',
+                'extra' => 'Wali Kelas',
+                'education' => 'S1 Pendidikan Bahasa Indonesia',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-07.webp',
+            ],
+            [
+                'id' => 8,
+                'name' => 'Zulfa Mafatihatur Rahmah, S.Pd.',
+                'role' => 'Matematika',
+                'extra' => 'Wali Kelas',
+                'education' => 'S1 Pendidikan Matematika',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-08.webp',
+            ],
+            [
+                'id' => 9,
+                'name' => 'Herman Suherman, M.Pd.',
+                'role' => 'Sejarah Indonesia',
+                'extra' => null,
+                'education' => 'S2 Pendidikan Agama Islam',
+                'status' => 'GTT',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-09.webp',
+            ],
+            [
+                'id' => 10,
+                'name' => 'Ade Hanifah, S.Pd., Gr.',
+                'role' => 'Mulok Aswaja / PAI',
+                'extra' => 'Wakasek Kurikulum',
+                'education' => 'S1 Manajemen Pendidikan Islam',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-10.webp',
+            ],
+            [
+                'id' => 11,
+                'name' => 'Farah Mumtaz, S.Pd., Gr.',
+                'role' => 'Proyek IPAS',
+                'extra' => null,
+                'education' => 'S1 Pendidikan Kimia',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-11.webp',
+            ],
+            [
+                'id' => 12,
+                'name' => 'Pia Rahmatillah, S.T., Gr.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => null,
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTT',
+                'group' => 'pplg',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-12.webp',
+            ],
+            [
+                'id' => 13,
+                'name' => 'Adang Ardiansyah, S.T., Gr.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => 'Kaprodi PPLG • Wali Kelas',
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTY',
+                'group' => 'pplg',
+                'leadership' => true,
+                'photo' => 'images/ptk/guru-13.webp',
+            ],
+            [
+                'id' => 14,
+                'name' => 'Disza Jatnika Gunawan Athar, S.T., Gr.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => 'Pembina Badminton • Wali Kelas',
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTY',
+                'group' => 'pplg',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-14.webp',
+            ],
+            [
+                'id' => 15,
+                'name' => 'Aly Bastian, S.T.',
+                'role' => 'Produktif TBSM',
+                'extra' => 'Wali Kelas',
+                'education' => 'S1 Teknik Otomotif',
+                'status' => 'GTY',
+                'group' => 'tbsm',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-15.webp',
+            ],
+            [
+                'id' => 16,
+                'name' => 'Ateng Rahman, S.T., Gr.',
+                'role' => 'Produktif TBSM',
+                'extra' => null,
+                'education' => 'S1 Teknik Mesin',
+                'status' => 'GTY',
+                'group' => 'tbsm',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-16.webp',
+            ],
+            [
+                'id' => 17,
+                'name' => 'H. Mamad, S.HI., M.H.',
+                'role' => 'Mulok Aswaja',
+                'extra' => null,
+                'education' => 'S2 Hukum',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-17.webp',
+            ],
+            [
+                'id' => 18,
+                'name' => 'Yadi Mulyadi, S.Kom., Gr.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => 'Wali Kelas • Sekretaris Wakasek Kesiswaan',
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTY',
+                'group' => 'pplg',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-18.webp',
+            ],
+            [
+                'id' => 19,
+                'name' => 'Ella Nurlela, S.Sos., Gr.',
+                'role' => 'Pendidikan Pancasila',
+                'extra' => null,
+                'education' => 'S1 Ilmu Administrasi Negara',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-19.webp',
+            ],
+            [
+                'id' => 20,
+                'name' => 'Ronika Yuni Mala, S.Pd.',
+                'role' => 'Bimbingan Konseling',
+                'extra' => null,
+                'education' => 'S1 Bimbingan Konseling',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-20.webp',
+            ],
+            [
+                'id' => 21,
+                'name' => 'Viky Billanty Eka Rizki, S.T.',
+                'role' => 'Produktif PPLG (RPL)',
+                'extra' => null,
+                'education' => 'S1 Teknik Informatika',
+                'status' => 'GTY',
+                'group' => 'pplg',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-21.webp',
+            ],
+            [
+                'id' => 22,
+                'name' => 'Yustina Nur Isan, S.Pd., Gr.',
+                'role' => 'Bahasa Inggris',
+                'extra' => 'Pelatih English Club',
+                'education' => 'S1 Pendidikan Bahasa Inggris',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-22.webp',
+            ],
+            [
+                'id' => 23,
+                'name' => 'Hanhan Hanipah, S.Pd.',
+                'role' => 'Matematika',
+                'extra' => 'Wali Kelas',
+                'education' => 'S1 Pendidikan Matematika',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-23.webp',
+            ],
+            [
+                'id' => 24,
+                'name' => 'Siti Rahmah Farhani, S.Pd., Gr.',
+                'role' => 'Bahasa Inggris',
+                'extra' => 'Wali Kelas • Pembina English Club',
+                'education' => 'S1 Pendidikan Bahasa Inggris',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-24.webp',
+            ],
+            [
+                'id' => 25,
+                'name' => 'Sahrul Gustian, S.Pd.',
+                'role' => 'PJOK',
+                'extra' => 'Wali Kelas • Pembina Futsal & Pelatih Pramuka',
+                'education' => 'S1 PJOK',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-25.webp',
+            ],
+            [
+                'id' => 26,
+                'name' => 'Fahmi Romdoni, S.Pd.',
+                'role' => 'Sejarah',
+                'extra' => null,
+                'education' => 'S1 Pendidikan Sejarah',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-26.webp',
+            ],
+            [
+                'id' => 27,
+                'name' => 'Heru Hermawan, S.Pd.',
+                'role' => 'Seni Budaya',
+                'extra' => 'Wali Kelas • Pembina Seni Budaya',
+                'education' => 'S1 Manajemen Pendidikan Islam',
+                'status' => 'GTY',
+                'group' => 'umum',
+                'leadership' => false,
+                'photo' => 'images/ptk/guru-27.webp',
+            ],
+        ];
+    }
+
+    /**
+     * Public list of education staff / Tenaga Kependidikan (6) from KSP Tabel 2.3.
+     *
+     * @return list<array{
+     *     id: int,
+     *     name: string,
+     *     role: string,
+     *     extra: ?string,
+     *     education: string,
+     *     status: string,
+     *     group: string,
+     *     leadership: bool,
+     *     photo: string
+     * }>
+     */
+    public static function educationStaff(): array
+    {
+        return [
+            [
+                'id' => 101,
+                'name' => 'Siti Nurhalimah, S.IP., M.H.',
+                'role' => 'Wakasek Bidang Umum',
+                'extra' => 'Kasubag Tata Usaha',
+                'education' => 'S2 Hukum',
+                'status' => 'PTY',
+                'group' => 'tendik',
+                'leadership' => true,
+                'photo' => 'images/ptk/tendik-01.webp',
+            ],
+            [
+                'id' => 102,
+                'name' => 'Nuriani Maulida Agustin, S.M.',
+                'role' => 'Bendahara Umum',
+                'extra' => null,
+                'education' => 'S1 Manajemen',
+                'status' => 'PTY',
+                'group' => 'tendik',
+                'leadership' => false,
+                'photo' => 'images/ptk/tendik-02.webp',
+            ],
+            [
+                'id' => 103,
+                'name' => 'Yayat Ruhiyat',
+                'role' => 'Staf TU & Layanan Khusus',
+                'extra' => null,
+                'education' => 'SD',
+                'status' => 'Staf',
+                'group' => 'tendik',
+                'leadership' => false,
+                'photo' => 'images/ptk/tendik-03.webp',
+            ],
+            [
+                'id' => 104,
+                'name' => 'Ferdi Atsani Mubarak',
+                'role' => 'Kepala Perpustakaan',
+                'extra' => null,
+                'education' => 'Mahasiswa S1',
+                'status' => 'PTY',
+                'group' => 'tendik',
+                'leadership' => false,
+                'photo' => 'images/ptk/tendik-04.webp',
+            ],
+            [
+                'id' => 105,
+                'name' => 'Adhiva Dwi Lestari',
+                'role' => 'Staf TU – Administrasi Sekolah',
+                'extra' => null,
+                'education' => 'Mahasiswa S1',
+                'status' => 'PTY',
+                'group' => 'tendik',
+                'leadership' => false,
+                'photo' => 'images/ptk/tendik-05.webp',
+            ],
+            [
+                'id' => 106,
+                'name' => 'Muna Fathiyyatul, S.Pd.',
+                'role' => 'Staf TU – Administrasi Kesiswaan',
+                'extra' => null,
+                'education' => 'Sedang Menempuh S1',
+                'status' => 'PTY',
+                'group' => 'tendik',
+                'leadership' => false,
+                'photo' => 'images/ptk/tendik-06.webp',
+            ],
+        ];
+    }
+}
