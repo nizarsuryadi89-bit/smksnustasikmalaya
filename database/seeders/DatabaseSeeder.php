@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             BuildingSeeder::class,
             RoomSeeder::class,
             FacilityItemSeeder::class,
+            ArticleSeeder::class,
         ]);
 
         User::query()->firstOrCreate(

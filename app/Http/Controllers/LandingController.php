@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use App\Models\Building;
 use App\Models\FacilityItem;
 use App\Models\Room;
+use App\Models\SiteSetting;
+use App\Support\SchoolCurriculumData;
 use App\Support\SchoolStaffData;
 use Illuminate\View\View;
 
@@ -48,6 +51,7 @@ class LandingController extends Controller
             'whatsapp_url' => 'https://wa.me/6282214450808',
             'email' => 'smknu.tasikmalayakota@gmail.com',
             'website' => 'smknutasikmalaya.sch.id',
+            'nurasi_url' => 'https://nurasi.com',
             'principal' => 'Drs. H. Aceng Mubarok, M.Pd.',
             'committee_chair' => 'H. Asep Susanto, S.Ag., M.Pd.I.',
             'socials' => [
@@ -193,8 +197,26 @@ class LandingController extends Controller
         $educationStaff = SchoolStaffData::educationStaff();
         $staffDirectory = array_merge($teachers, $educationStaff);
 
+        $curriculum = [
+            'overview' => SchoolCurriculumData::overview(),
+            'structure' => SchoolCurriculumData::structure(),
+            'electives' => SchoolCurriculumData::electives(),
+            'pklSteps' => SchoolCurriculumData::pklSteps(),
+            'assessment' => SchoolCurriculumData::assessmentAndCocurricular(),
+        ];
+
+        $latestArticles = Article::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
+        $hero = SiteSetting::hero();
+
         return view('landing', [
             'school' => $school,
+            'hero' => $hero,
             'buildings' => $buildings,
             'summary' => $summary,
             'baikPillars' => $baikPillars,
@@ -209,6 +231,8 @@ class LandingController extends Controller
             'teachers' => $teachers,
             'educationStaff' => $educationStaff,
             'staffDirectory' => $staffDirectory,
+            'curriculum' => $curriculum,
+            'latestArticles' => $latestArticles,
         ]);
     }
 }
